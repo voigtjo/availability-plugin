@@ -1,0 +1,200 @@
+/* 🔠 Kleinere Grundschrift */
+.availability-calendar {
+  max-width: 800px;
+  margin: 2rem auto;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 1rem;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  font-size: 0.9em;
+}
+
+.availability-calendar h3 {
+  text-align: center;
+  margin-bottom: 1rem;
+  font-size: 1em;
+}
+
+/* 🧾 Tabellenstruktur */
+.availability-calendar table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.availability-calendar th,
+.availability-calendar td {
+  padding: 0.8rem;
+  text-align: center;
+  border: 1px solid #ccc;
+  vertical-align: top;
+}
+
+.availability-calendar .available {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.availability-calendar .unavailable {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.availability-calendar .today {
+  border: 2px solid red;
+}
+
+/* 🔁 Vergangene Tage Desktop: ausgrauen */
+.vk-past {
+  opacity: 0.4;
+  pointer-events: none;
+  color: #888;
+}
+
+/* 📅 Hinweisfeld Heute */
+.vk-today-box {
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  border-radius: 6px;
+  font-weight: bold;
+}
+.vk-today-box.vk-available {
+  background-color: #d4edda;
+  color: #155724;
+}
+.vk-today-box.vk-unavailable {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+/* 💬 Mitteilungstext */
+.note-text {
+  margin-top: 0.5rem;
+  font-size: 0.85em;
+  font-style: italic;
+  color: #dc3545;
+}
+
+/* 🛠 Adminbereich */
+.availability-admin {
+  margin-top: 2rem;
+}
+
+.vk-day {
+  flex: 1 1 120px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  margin: 5px;
+  border-radius: 6px;
+  text-align: center;
+  position: relative;
+}
+
+/* 🖱️ Cursor nur im Adminbereich */
+body.admin-page .vk-day {
+  cursor: pointer;
+}
+
+/* 🎨 Farbgebung */
+.vk-available {
+  background-color: #d4edda !important;
+  color: #155724;
+}
+.vk-unavailable {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+.vk-today {
+  border: 2px solid #dc3545;
+}
+
+/* 📌 Text in Tageskachel */
+.status-text {
+  font-weight: bold;
+  min-height: 1.5em;
+  display: block;
+}
+
+/* ✍ Eingabefeld */
+.day-note {
+  width: 100%;
+  min-height: 50px;
+  resize: vertical;
+  font-size: 0.9em;
+  margin-top: 5px;
+}
+
+/* ✔ Erfolgsanzeige */
+.save-check {
+  position: absolute;
+  bottom: 5px;
+  right: 8px;
+  color: #28a745;
+  font-size: 1.2em;
+  pointer-events: none;
+}
+
+/* 📱 Responsive für Mobile */
+@media (max-width: 500px) {
+  .availability-calendar table,
+  .availability-calendar thead,
+  .availability-calendar tbody,
+  .availability-calendar th,
+  .availability-calendar td,
+  .availability-calendar tr {
+    display: block;
+  }
+
+  .availability-calendar thead {
+    display: none;
+  }
+
+  .availability-calendar td {
+    border: none;
+    border-bottom: 1px solid #ccc;
+    position: relative;
+    text-align: right;
+    padding: 1rem 1rem 1rem 5rem;
+    font-size: 0.9em;
+  }
+
+  .availability-calendar td::before {
+    content: attr(data-weekday);
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    white-space: nowrap;
+    font-weight: bold;
+    font-size: 0.85em;
+    text-align: left;
+  }
+
+  /* 📆 Datum inline */
+  .availability-calendar td strong {
+    display: inline;
+    font-weight: bold;
+    margin: 0;
+    text-align: left;
+  }
+
+  /* ✅ Status daneben */
+  .availability-calendar td .status-text {
+    display: inline;
+    font-style: italic;
+    font-size: 0.85em;
+    margin-left: 0.5em;
+  }
+
+  /* 💬 Hinweis darunter */
+  .availability-calendar td .note-text {
+    display: block;
+    font-size: 0.8em;
+    color: #dc3545;
+    margin-top: 0.2em;
+  }
+
+  /* 🕓 Vergangene Tage ausblenden */
+  .availability-calendar td.vk-past {
+    display: none !important;
+  }
+}
